@@ -93,6 +93,7 @@ svg .lbl{font-size:10.5px;fill:var(--event);font-family:var(--mono)}
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .more article{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .more p{font-size:.93rem;color:var(--muted)}
+.more article:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:640px){.more{grid-template-columns:1fr}}
 
 /* Timeline */
@@ -478,7 +479,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <article><span class="label">Messaging</span><h3>SMS delivery service</h3><p>Service Bus-triggered Azure Function integrated with Twilio, with retries and delivery tracking, plus an in-product usage dashboard with acceptance and rejection rates per provider and per community.</p></article>
     <article><span class="label">Full stack</span><h3>Community web platform</h3><p>Owned the community web app end to end through general availability: ASP.NET MVC and Web API controllers, T-SQL stored procedures, React components and Playwright end-to-end tests.</p></article>
     <article><span class="label">Devices</span><h3>Access control & plate recognition</h3><p>Gate kiosks, an access API, barcode scanning, license-plate recognition and resident check-in across a desktop app, a Windows service and sync jobs, sharing one NuGet business-logic package. Raised controller card capacity to 100,000, bounded worker threads, and added automatic restarts for unresponsive controllers.</p></article>
-    <article><span class="label">Modernization</span><h3>Payroll integration</h3><p>Moved a payroll system from batch processing to event-driven sync with a new external platform over REST APIs. Also built a TCPA-compliance checker against the FCC reassigned-numbers database.</p></article>
     <article><span class="label">BI · Web</span><h3>Utility service-quality KPIs</h3><p>Replaced manual Excel processes at an electricity distributor serving over a million customers with ASP.NET web apps and a BI solution, cutting human errors by 80% and updating the annual operating plan daily.</p></article>
   </div>
 </section>
@@ -490,8 +490,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
   </div>
   <ul class="timeline">
     <li><span class="when">2022 – 2026</span><h3>Senior Software Developer · CH2 Solutions</h3><p>Nearshore consultancy. Full feature ownership across .NET 8/10, Azure Functions, React and Angular. Azure DevOps pipelines building Docker images and deploying to AKS with Helm; Terraform modules for Function Apps, Key Vault and Application Insights. For one property-technology client: 1,600+ commits across 30+ repositories and about 450 work items, and the top contributor to its main web app.</p></li>
-    <li><span class="when">2020 – 2022</span><h3>Software Developer III · Enhanced Resource Center</h3><p>BPO company. Agent coaching web app, TCPA compliance tooling and payroll modernization.</p></li>
-    <li><span class="when">2009 – 2020</span><h3>Data Acquisition System Administrator · Edenorte Dominicana</h3><p>Electricity distributor. Web and BI solutions for commercial service-quality indicators.</p></li>
+    <li><span class="when">2009 – 2021</span><h3>Data Acquisition System Administrator · Edenorte Dominicana</h3><p>Electricity distributor. Web and BI solutions for commercial service-quality indicators.</p></li>
   </ul>
 </section>
 
