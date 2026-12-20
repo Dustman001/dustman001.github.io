@@ -8,10 +8,11 @@ Personal portfolio of a senior .NET backend engineer: case studies and architect
 
 - Case studies: Universal Data Model, Change Data Capture event system, multi-channel notification service, In-App Instant Access, in-app notifications across three products
 - Community platform architecture: shared business library, offline gatehouse sync, asynchronous reporting, accounting integration
-- More projects, personal projects, experience timeline and skills
+- Personal projects with public code
+- More projects, experience timeline and skills
 
 ## Tech
 
-A single static `index.html` with inline CSS and SVG diagrams. No build step and no dependencies apart from Google Fonts. It supports light and dark themes and works on mobile.
+A single static `index.html` with inline CSS and SVG diagrams. `favicon.svg` is the tab icon and `og-image.png` the link preview. No build step and no dependencies apart from Google Fonts. It supports light and dark themes and works on mobile.
 
 Client names and data are left out on purpose. The architecture and the design decisions shown are my own.

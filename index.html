@@ -6,6 +6,13 @@
 <meta property="og:title" content="Iván Padrón · Senior .NET Backend Engineer">
 <meta property="og:description" content="Senior .NET engineer, 17+ years of professional experience with C#, .NET and SQL Server. Specialized in APIs, integrations and event-driven systems on Azure.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://dustman001.github.io/">
+<meta property="og:image" content="https://dustman001.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Iván Padrón, Senior .NET Backend Engineer. APIs, integrations and event-driven systems on Azure.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Iván Padrón · Senior .NET Backend Engineer</title>
 <meta name="description" content="Senior .NET backend engineer specialized in system integration and event-driven architecture on Azure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +52,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .label{font:500 .74rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .mono{font-family:var(--mono)}
 
+/* Menu: sticks to the top; its background runs the full width of the window */
+.menu{position:sticky;top:0;z-index:5;margin-bottom:-40px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);overflow-x:auto}
+.menu ul{display:flex;gap:4px 24px;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.menu a{display:block;padding:14px 0;font:500 .9rem/1.2 var(--body);color:var(--muted);text-decoration:none;white-space:nowrap}
+.menu a:hover{color:var(--accent)}
+.menu a:focus-visible{outline-offset:-3px}
+.menu .cv{margin-left:auto}
+.menu .cv a{color:var(--accent)}
+@media (max-width:560px){.menu ul{gap:0;justify-content:space-between}.menu .cv{margin-left:0}.menu a{font-size:.84rem}}
+section[id],article[id]{scroll-margin-top:64px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
 /* Header */
 header{display:flex;flex-direction:column;gap:20px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline}
@@ -55,6 +74,7 @@ header{display:flex;flex-direction:column;gap:20px}
 .contact .email{font-family:var(--mono);color:var(--fg);user-select:all}
 button.copy{font:500 .78rem var(--mono);background:var(--accent-soft);color:var(--accent);border:0;border-radius:4px;padding:4px 10px;cursor:pointer}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}}
 .facts div{background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .facts b{font:600 1.05rem var(--body)}
 
@@ -73,6 +93,10 @@ button.copy{font:500 .78rem var(--mono);background:var(--accent-soft);color:var(
 .case-grid p{font-size:.95rem}
 .diagram{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto;padding:12px}
 .diagram svg{display:block;min-width:640px;width:100%;height:auto}
+.diagram:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.diagram.more-right{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+.swipe{font:400 .8rem var(--mono);color:var(--muted);margin-top:-8px}
+@media (max-width:760px){.diagram svg{min-width:760px}#cdc .diagram svg{min-width:960px}}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font:400 .78rem var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 8px}
 @media (max-width:760px){.case-grid{grid-template-columns:1fr}}
@@ -97,7 +121,7 @@ svg .lbl{font-size:10.5px;fill:var(--event);font-family:var(--mono)}
 @media (max-width:640px){.more{grid-template-columns:1fr}}
 
 /* Timeline */
-.timeline{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.timeline{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin:0 0 0 6px;padding:0}
 .timeline li{list-style:none;position:relative;padding:0 0 26px 24px;display:flex;flex-direction:column;gap:4px}
 .timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
 .timeline ul{padding:0;margin:0}
@@ -122,6 +146,16 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
 </svg>
 
 <div class="wrap">
+
+<nav class="menu" aria-label="Sections">
+  <ul>
+    <li><a href="#case-studies">Case studies</a></li>
+    <li><a href="#personal">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li class="cv"><a href="https://github.com/Dustman001/Dustman001/blob/main/EN.pdf" target="_blank" rel="noopener" aria-label="CV in English (PDF)">CV</a></li>
+  </ul>
+</nav>
 
 <header>
   <div class="top">
@@ -176,11 +210,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
         <path class="evt" d="M180 45 C230 45 230 105 280 110" marker-end="url(#e)"/>
         <path class="evt" d="M180 115 L280 115" marker-end="url(#e)"/>
         <path class="evt" d="M180 185 C230 185 230 125 280 120" marker-end="url(#e)"/>
-        <text class="lbl" x="200" y="100">CDC events</text>
+        <text class="lbl" x="185" y="109">CDC events</text>
         <rect class="core" x="282" y="70" width="180" height="90" rx="5"/><text class="t" x="298" y="100">Universal Data Model</text><text class="s" x="298" y="120">canonical schema</text><text class="s" x="298" y="138">SQL Server</text>
         <path class="flow" d="M462 115 L520 115" marker-end="url(#a)"/>
         <rect class="box" x="522" y="70" width="110" height="90" rx="5"/><text class="t" x="534" y="98">Typed API</text><text class="s" x="534" y="118">Azure</text><text class="s" x="534" y="134">Functions</text>
-        <rect class="box" x="522" y="180" width="110" height="38" rx="5"/><text class="s" x="534" y="203">API-key service</text>
+        <rect class="box" x="516" y="180" width="122" height="38" rx="5"/><text class="s" x="528" y="203">API-key service</text>
         <path class="flow" d="M577 180 L577 162" marker-end="url(#a)"/>
         <path class="flow" d="M632 115 L670 115" marker-end="url(#a)"/>
         <rect class="box" x="672" y="85" width="80" height="60" rx="5"/><text class="t" x="684" y="110">React</text><text class="s" x="684" y="128">consumer</text>
@@ -197,11 +231,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     </div>
     <div class="case-grid">
       <div><span class="label">Problem</span><p>Downstream services needed to react when data changed in each client's database, without touching the legacy applications that wrote to it.</p></div>
-      <div><span class="label">What I built</span><p>A timer-triggered Azure Functions listener (dotnet-isolated) that reads SQL Server CDC tables in every client database and publishes "entity changed" events to Azure Event Hub.</p></div>
+      <div><span class="label">What I built</span><p>A timer-triggered Azure Functions listener (dotnet-isolated) that reads SQL Server CDC tables in every client database and publishes "entity changed" events to Azure Event Hubs.</p></div>
       <div><span class="label">Key decisions</span><p>Tracked the log sequence number (LSN) per database so no change is processed twice. Made batch size configurable. Added health and liveness probes so Kubernetes can restart a stuck listener. A guard stops the consumer from re-consuming its own writes, and a per-tenant re-sync pass repairs drift.</p></div>
     </div>
     <div><span class="label">Consumer reliability</span><p>Made delivery fault-tolerant and idempotent. Fast exponential-backoff retries sit on the trigger, but the real retry ceiling is stored in SQL, because an in-memory count resets every time an instance restarts. Events that keep failing are dead-lettered with enough context to replay them. Every write is deduplicated by LSN, and a transactional outbox commits the processed record and its outgoing change event together, so a failed publish can't lose an update. All per-event state is scoped by tenant, because two client databases can emit the same LSN. Driving real QA data end to end then exposed six defects that had all looked like success (placeholder dates, partial change detection, an ordering race), and I fixed them.</p></div>
-    <div class="diagram" role="img" aria-label="Client databases with CDC tables are polled by a timer-triggered listener that checkpoints the LSN and publishes events to Event Hub. A consumer with retries, LSN dedup and a transactional outbox writes to the data model and dead-letters events that keep failing; notifications also consume the events.">
+    <div class="diagram" role="img" aria-label="Client databases with CDC tables are polled by a timer-triggered listener that checkpoints the LSN and publishes events to Event Hubs. A consumer with retries, LSN dedup and a transactional outbox writes to the data model and dead-letters events that keep failing; notifications also consume the events.">
       <svg viewBox="0 0 960 200">
         <rect class="box" x="10" y="30" width="150" height="44" rx="5"/><text class="t" x="24" y="57">Client DB A</text>
         <rect class="box" x="10" y="84" width="150" height="44" rx="5"/><text class="t" x="24" y="111">Client DB B</text>
@@ -214,7 +248,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
         <rect class="core" x="242" y="56" width="200" height="100" rx="5"/><text class="t" x="258" y="84">CDC listener</text><text class="s" x="258" y="104">timer trigger · isolated</text><text class="s" x="258" y="122">LSN checkpoint</text><text class="s" x="258" y="140">batched reads · probes</text>
         <path class="evt" d="M442 106 L500 106" marker-end="url(#e)"/>
         <text class="lbl" x="448" y="66">entity changed</text>
-        <rect class="bus" x="502" y="76" width="110" height="60" rx="5"/><text class="t" x="516" y="102">Event Hub</text><text class="s" x="516" y="120">Azure</text>
+        <rect class="bus" x="502" y="76" width="110" height="60" rx="5"/><text class="t" x="516" y="102">Event Hubs</text><text class="s" x="516" y="120">Azure</text>
         <path class="evt" d="M612 96 C632 96 632 58 648 58" marker-end="url(#e)"/>
         <path class="evt" d="M612 116 C632 116 632 162 648 162" marker-end="url(#e)"/>
         <rect class="core" x="650" y="18" width="170" height="80" rx="5"/><text class="t" x="664" y="42">Consumer</text><text class="s" x="664" y="62">retries · LSN dedup</text><text class="s" x="664" y="80">outbox · per tenant</text>
@@ -226,7 +260,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
         <rect class="box" x="650" y="140" width="170" height="44" rx="5"/><text class="s" x="664" y="166">notifications</text>
       </svg>
     </div>
-    <div class="tags"><span>Azure Functions</span><span>Azure Event Hub</span><span>SQL Server CDC</span><span>Transactional outbox</span><span>Idempotency</span><span>AKS</span><span>Docker</span><span>Helm</span></div>
+    <div class="tags"><span>Azure Functions</span><span>Azure Event Hubs</span><span>SQL Server CDC</span><span>Transactional outbox</span><span>Idempotency</span><span>AKS</span><span>Docker</span><span>Helm</span></div>
   </article>
 
   <!-- 3 Notifications -->
@@ -253,7 +287,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
         <rect class="box" x="574" y="18" width="178" height="46" rx="5"/><text class="t" x="588" y="38">Email</text><text class="s" x="588" y="54">SendGrid · Polly</text>
         <rect class="box" x="574" y="82" width="178" height="46" rx="5"/><text class="t" x="588" y="102">SMS</text><text class="s" x="588" y="118">Twilio · Polly</text>
         <rect class="box" x="574" y="146" width="178" height="46" rx="5"/><text class="t" x="588" y="166">Push</text><text class="s" x="588" y="182">mobile devices</text>
-        <rect class="box" x="384" y="160" width="130" height="40" rx="5"/><text class="s" x="396" y="184">Cosmos DB tracking</text>
+        <rect class="box" x="378" y="160" width="142" height="40" rx="5"/><text class="s" x="390" y="184">Cosmos DB tracking</text>
         <path class="flow" d="M449 135 L449 158" marker-end="url(#a)"/>
       </svg>
     </div>
@@ -279,7 +313,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
         <path class="flow" d="M247 105 L247 122" marker-end="url(#a)"/>
         <rect class="box" x="187" y="124" width="120" height="22" rx="4"/><text class="s" x="214" y="139">SQL Server</text>
         <path class="evt" d="M322 75 L372 75" marker-end="url(#e)"/>
-        <text class="lbl" x="326" y="66">approved</text>
+        <text class="lbl" x="322" y="36">approved</text>
         <rect class="bus" x="374" y="45" width="130" height="60" rx="5"/><text class="t" x="388" y="70">Service Bus</text><text class="s" x="388" y="88">access queue</text>
         <path class="flow" d="M504 75 L544 75" marker-end="url(#a)"/>
         <rect class="box" x="546" y="45" width="110" height="60" rx="5"/><text class="t" x="558" y="70">Scheduler</text><text class="s" x="558" y="88">background job</text>
@@ -313,12 +347,23 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
         <rect class="box" x="574" y="18" width="178" height="46" rx="5"/><text class="t" x="588" y="38">Desktop app</text><text class="s" x="588" y="54">opens the record</text>
         <rect class="box" x="574" y="82" width="178" height="46" rx="5"/><text class="t" x="588" y="102">Web app</text><text class="s" x="588" y="118">notification bell</text>
         <rect class="box" x="574" y="146" width="178" height="46" rx="5"/><text class="t" x="588" y="166">Community portal</text><text class="s" x="588" y="182">residents</text>
-        <rect class="box" x="172" y="160" width="170" height="40" rx="5"/><text class="s" x="184" y="184">fallback: direct DB write</text>
+        <rect class="box" x="163" y="160" width="188" height="40" rx="5"/><text class="s" x="175" y="184">fallback: direct DB write</text>
         <path class="flow" d="M257 145 L257 158" marker-end="url(#a)"/>
       </svg>
     </div>
     <div class="tags"><span>.NET</span><span>OAuth client credentials</span><span>SQL Server</span><span>Serilog</span><span>Grafana</span></div>
   </article>
+</section>
+
+<section class="sec" id="personal">
+  <div class="sec-head">
+    <span class="label">Public code · Since August 2026</span>
+    <h2>Personal projects</h2>
+  </div>
+  <div class="more">
+    <article><span class="label">AI agent · .NET 10</span><h3><a href="https://github.com/Dustman001/InterviewTutorAI" target="_blank" rel="noopener">InterviewTutorAI</a></h3><p>An AI mock-interview app with a Microsoft Agent Framework agent and a custom MCP server that tracks progress. Azure Speech scores pronunciation, and irreversible agent actions wait for the learner's confirmation.</p></article>
+    <article><span class="label">AI agent · Python</span><h3><a href="https://github.com/Dustman001/Robotix-Hackathon" target="_blank" rel="noopener">Investigator</a></h3><p>An AI reviewer of scientific papers built with LangGraph. Code verifies every citation and recomputes reported figures from the data, so each finding traces back to its source. Multiple LLM providers, 500+ automated tests.</p></article>
+  </div>
 </section>
 
 <section class="sec" id="platform">
@@ -453,7 +498,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
       <svg viewBox="0 0 760 200">
         <rect class="box" x="10" y="30" width="150" height="140" rx="5"/><text class="t" x="24" y="90">Accounting</text><text class="t" x="24" y="108">platform</text><text class="s" x="24" y="128">external</text>
         <path class="evt" d="M160 62 L198 62" marker-end="url(#e)"/>
-        <rect class="bus" x="200" y="34" width="120" height="56" rx="5"/><text class="t" x="214" y="58">Service Bus</text><text class="s" x="214" y="76">move-ins · units</text>
+        <rect class="bus" x="200" y="34" width="120" height="56" rx="5"/><text class="t" x="208" y="58">Service Bus</text><text class="s" x="208" y="76">move-ins · units</text>
         <path class="evt" d="M320 62 L348 62" marker-end="url(#e)"/>
         <rect class="core" x="350" y="34" width="130" height="56" rx="5"/><text class="t" x="364" y="58">Listener</text><text class="s" x="364" y="76">.NET 8 · Serilog</text>
         <path class="flow" d="M480 62 L508 62" marker-end="url(#a)"/>
@@ -483,17 +528,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
   </div>
 </section>
 
-<section class="sec" id="personal">
-  <div class="sec-head">
-    <span class="label">Public code · Since August 2026</span>
-    <h2>Personal projects</h2>
-  </div>
-  <div class="more">
-    <article><span class="label">AI agent · .NET 10</span><h3><a href="https://github.com/Dustman001/InterviewTutorAI" target="_blank" rel="noopener">InterviewTutorAI</a></h3><p>An AI mock-interview app with a Microsoft Agent Framework agent and a custom MCP server that tracks progress. Azure Speech scores pronunciation, and irreversible agent actions wait for the learner's confirmation.</p></article>
-    <article><span class="label">AI agent · Python</span><h3><a href="https://github.com/Dustman001/Robotix-Hackathon" target="_blank" rel="noopener">Investigator</a></h3><p>An AI reviewer of scientific papers built with LangGraph. Code verifies every citation and recomputes reported figures from the data, so each finding traces back to its source. Multiple LLM providers, 500+ automated tests.</p></article>
-  </div>
-</section>
-
 <section class="sec" id="experience">
   <div class="sec-head">
     <span class="label">Career</span>
@@ -513,7 +547,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
   </div>
   <dl class="skills">
     <dt>Backend</dt><dd>C#, .NET 8/10, ASP.NET Core Web API, EF Core, Dapper, Polly, REST, SOAP, webhooks</dd>
-    <dt>Azure & DevOps</dt><dd>Functions, Service Bus, Event Hub, Data Factory, AKS, Key Vault, Application Insights, Azure DevOps, Docker, Kubernetes, Helm, Terraform</dd>
+    <dt>Azure & DevOps</dt><dd>Functions, Service Bus, Event Hubs, Data Factory, AKS, Key Vault, Application Insights, Azure DevOps, Docker, Kubernetes, Helm, Terraform</dd>
     <dt>Data</dt><dd>SQL Server, T-SQL, Change Data Capture, Cosmos DB, PostgreSQL, Redis</dd>
     <dt>Frontend</dt><dd>React 18/19, TypeScript, Angular, Vite, TailwindCSS</dd>
     <dt>Architecture</dt><dd>Event-driven, microservices, serverless, CQRS, DDD, TDD, BDD</dd>
@@ -531,6 +565,17 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
 </div>
 
 <script>
+// Diagrams wider than the screen: fade the hidden edge, show a hint and let the keyboard scroll them.
+document.querySelectorAll('.diagram').forEach(function(d){
+  var hint=document.createElement('p');hint.className='swipe';hint.textContent='Swipe to see the whole diagram \u2192';hint.hidden=true;d.after(hint);
+  function update(){
+    var wide=d.scrollWidth>d.clientWidth+2;
+    hint.hidden=!wide;
+    d.classList.toggle('more-right',wide&&d.scrollLeft+d.clientWidth<d.scrollWidth-4);
+    if(wide)d.tabIndex=0;else d.removeAttribute('tabindex');
+  }
+  d.addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+});
 document.getElementById('copy-email').addEventListener('click', function(){
   var btn=this, text=document.getElementById('email').textContent;
   function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email'},1600)}
