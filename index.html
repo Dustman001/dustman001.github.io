@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Iván Padrón · Senior .NET Backend Engineer">
-<meta property="og:description" content="Senior backend engineer, 8+ years in C#, .NET, SQL Server and Azure. Specialized in APIs, integrations and event-driven systems.">
+<meta property="og:description" content="Senior .NET engineer, 17+ years of professional experience with C#, .NET and SQL Server. Specialized in APIs, integrations and event-driven systems on Azure.">
 <meta property="og:type" content="website">
 <title>Iván Padrón · Senior .NET Backend Engineer</title>
 <meta name="description" content="Senior .NET backend engineer specialized in system integration and event-driven architecture on Azure.">
@@ -132,16 +132,16 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <h1>Iván Padrón</h1>
     <span class="role">Senior .NET Backend Engineer</span>
   </div>
-  <p class="lede">I connect systems that were never designed to talk to each other. For 8+ years I've built APIs, data models and <em>event-driven</em> integrations on .NET and Azure, from the SQL schema all the way to production.</p>
+  <p class="lede">I connect systems that were never designed to talk to each other. I've built software with C# and .NET professionally for 17+ years; today that means APIs, data models and <em>event-driven</em> integrations on Azure, from the SQL schema all the way to production.</p>
   <div class="contact">
     <span class="email" id="email">dustman01@gmail.com</span>
     <button class="copy" id="copy-email" type="button">Copy email</button>
     <a href="https://www.linkedin.com/in/ivan-amado-padron-perez-39474574" target="_blank" rel="noopener">LinkedIn</a>
     <span>CV: <a href="https://github.com/Dustman001/Dustman001/blob/main/EN.pdf" target="_blank" rel="noopener" hreflang="en" aria-label="CV in English (PDF)">EN</a> / <a href="https://github.com/Dustman001/Dustman001/blob/main/ES.pdf" target="_blank" rel="noopener" hreflang="es" aria-label="CV in Spanish (PDF)">ES</a></span>
-    <span>English: B2 - intermediate · Spanish: native</span>
+    <span>English: B2 - Upper Intermediate · Spanish: native</span>
   </div>
   <div class="facts">
-    <div><span class="label">Experience</span><b>8+ years in .NET</b></div>
+    <div><span class="label">Experience</span><b>17+ years in .NET</b></div>
     <div><span class="label">Focus</span><b>Integration & events</b></div>
     <div><span class="label">Cloud</span><b>Azure, AKS, Terraform</b></div>
     <div><span class="label">Scale</span><b>~500 US communities</b></div>
@@ -200,7 +200,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
       <div><span class="label">What I built</span><p>A timer-triggered Azure Functions listener (dotnet-isolated) that reads SQL Server CDC tables in every client database and publishes "entity changed" events to Azure Event Hub.</p></div>
       <div><span class="label">Key decisions</span><p>Tracked the log sequence number (LSN) per database so no change is processed twice. Made batch size configurable. Added health and liveness probes so Kubernetes can restart a stuck listener. A guard stops the consumer from re-consuming its own writes, and a per-tenant re-sync pass repairs drift.</p></div>
     </div>
-    <div><span class="label">Consumer reliability</span><p>Made delivery loss-proof. Fast exponential-backoff retries sit on the trigger, but the real retry ceiling is stored in SQL, because an in-memory count resets every time an instance restarts. Events that keep failing are dead-lettered with enough context to replay them. Every write is deduplicated by LSN, and a transactional outbox commits the processed record and its outgoing change event together, so a failed publish can't lose an update. All per-event state is scoped by tenant, because two client databases can emit the same LSN. Driving real QA data end to end then exposed six defects that had all looked like success (placeholder dates, partial change detection, an ordering race), and I fixed them.</p></div>
+    <div><span class="label">Consumer reliability</span><p>Made delivery fault-tolerant and idempotent. Fast exponential-backoff retries sit on the trigger, but the real retry ceiling is stored in SQL, because an in-memory count resets every time an instance restarts. Events that keep failing are dead-lettered with enough context to replay them. Every write is deduplicated by LSN, and a transactional outbox commits the processed record and its outgoing change event together, so a failed publish can't lose an update. All per-event state is scoped by tenant, because two client databases can emit the same LSN. Driving real QA data end to end then exposed six defects that had all looked like success (placeholder dates, partial change detection, an ordering race), and I fixed them.</p></div>
     <div class="diagram" role="img" aria-label="Client databases with CDC tables are polled by a timer-triggered listener that checkpoints the LSN and publishes events to Event Hub. A consumer with retries, LSN dedup and a transactional outbox writes to the data model and dead-letters events that keep failing; notifications also consume the events.">
       <svg viewBox="0 0 960 200">
         <rect class="box" x="10" y="30" width="150" height="44" rx="5"/><text class="t" x="24" y="57">Client DB A</text>
@@ -483,14 +483,26 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
   </div>
 </section>
 
+<section class="sec" id="personal">
+  <div class="sec-head">
+    <span class="label">Public code · Since August 2026</span>
+    <h2>Personal projects</h2>
+  </div>
+  <div class="more">
+    <article><span class="label">AI agent · .NET 10</span><h3><a href="https://github.com/Dustman001/InterviewTutorAI" target="_blank" rel="noopener">InterviewTutorAI</a></h3><p>An AI mock-interview app with a Microsoft Agent Framework agent and a custom MCP server that tracks progress. Azure Speech scores pronunciation, and irreversible agent actions wait for the learner's confirmation.</p></article>
+    <article><span class="label">AI agent · Python</span><h3><a href="https://github.com/Dustman001/Robotix-Hackathon" target="_blank" rel="noopener">Investigator</a></h3><p>An AI reviewer of scientific papers built with LangGraph. Code verifies every citation and recomputes reported figures from the data, so each finding traces back to its source. Multiple LLM providers, 500+ automated tests.</p></article>
+  </div>
+</section>
+
 <section class="sec" id="experience">
   <div class="sec-head">
     <span class="label">Career</span>
     <h2>Experience</h2>
   </div>
   <ul class="timeline">
-    <li><span class="when">March 2022 – August 2026</span><h3>Senior Software Engineer · CH2 Solutions</h3><p>Nearshore consultancy. Full feature ownership across .NET 8/10, Azure Functions, React and Angular. Azure DevOps pipelines building Docker images and deploying to AKS with Helm; Terraform modules for Function Apps, Key Vault and Application Insights. For one property-technology client: 1,600+ commits across 30+ repositories and about 450 work items, and the top contributor to its main web app.</p></li>
-    <li><span class="when">February 2009 – October 2021</span><h3>Data Acquisition System Administrator · Edenorte Dominicana</h3><p>Electricity distributor. Web and BI solutions for commercial service-quality indicators.</p></li>
+    <li><span class="when">March 2022 – August 2026</span><h3>Senior Software Engineer · CH2 Solutions</h3><p>Nearshore consultancy (contract, non-exclusive). Team lead of a new multi-tenant data platform, leading 4 developers through delivery to production; also trained a junior developer to take over my access-control role and stayed on as their team lead. Full feature ownership across .NET 8/10, Azure Functions, React and Angular. Azure DevOps pipelines building Docker images and deploying to AKS with Helm; Terraform modules for Function Apps, Key Vault and Application Insights. For one property-technology client: 1,600+ commits across 30+ repositories and about 450 work items, and the top contributor to its main web app.</p></li>
+    <li><span class="when">October 2021 – February 2023</span><h3>Software Developer III · ERC (Enhanced Resource Centers)</h3><p>System integration projects with .NET, .NET Core, SQL Server, Python, Kubernetes and Razor. Integrated SMS systems with the FCC Reassigned Numbers Database for TCPA compliance: 20,000 checks a month in two batches, oldest first, covered all ~18,000 customers.</p></li>
+    <li><span class="when">February 2009 – October 2021</span><h3>Data Acquisition System Administrator &amp; .NET Developer · Edenorte Dominicana</h3><p>Electricity distributor. ASP.NET web apps that replaced manual Excel workflows and cut human errors by 80%, plus web and BI solutions for commercial service-quality indicators. Administered and expanded the SCADA system and its database: ~30 substations, ~70 circuits and hundreds of remotely controlled switches.</p></li>
   </ul>
 </section>
 
@@ -500,13 +512,13 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <h2>Skills</h2>
   </div>
   <dl class="skills">
-    <dt>Backend</dt><dd>C#, .NET 8/10, ASP.NET Core Web API, EF Core, Dapper, Polly, REST, SOAP, webhooks, Blazor</dd>
+    <dt>Backend</dt><dd>C#, .NET 8/10, ASP.NET Core Web API, EF Core, Dapper, Polly, REST, SOAP, webhooks</dd>
     <dt>Azure & DevOps</dt><dd>Functions, Service Bus, Event Hub, Data Factory, AKS, Key Vault, Application Insights, Azure DevOps, Docker, Kubernetes, Helm, Terraform</dd>
-    <dt>Data</dt><dd>SQL Server, T-SQL, Change Data Capture, Cosmos DB, PostgreSQL, MySQL, Redis</dd>
+    <dt>Data</dt><dd>SQL Server, T-SQL, Change Data Capture, Cosmos DB, PostgreSQL, Redis</dd>
     <dt>Frontend</dt><dd>React 18/19, TypeScript, Angular, Vite, TailwindCSS</dd>
     <dt>Architecture</dt><dd>Event-driven, microservices, serverless, CQRS, DDD, TDD, BDD</dd>
     <dt>Testing & ops</dt><dd>xUnit, NUnit, Playwright, Selenium, Serilog, Grafana</dd>
-    <dt>Security</dt><dd>OAuth, OpenID Connect, JWT, API-key authentication</dd>
+    <dt>Security</dt><dd>OAuth 2.0, JWT, Microsoft Entra ID, API-key authentication</dd>
     <dt>AI tooling</dt><dd>Claude Code, RAG, MCP</dd>
   </dl>
 </section>
