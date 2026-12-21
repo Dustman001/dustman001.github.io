@@ -15,4 +15,4 @@ Personal portfolio of a senior .NET backend engineer: case studies and architect
 
 A single static `index.html` with inline CSS and SVG diagrams. `favicon.svg` is the tab icon and `og-image.png` the link preview. No build step and no dependencies apart from Google Fonts. It supports light and dark themes and works on mobile.
 
-Client names and data are left out on purpose. The architecture and the design decisions shown are my own.
+Client data is left out on purpose. The architecture and the design decisions shown are my own.

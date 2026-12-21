@@ -172,7 +172,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <button class="copy" id="copy-email" type="button">Copy email</button>
     <a href="https://www.linkedin.com/in/ivan-amado-padron-perez-39474574" target="_blank" rel="noopener">LinkedIn</a>
     <span>CV: <a href="https://github.com/Dustman001/Dustman001/blob/main/EN.pdf" target="_blank" rel="noopener" hreflang="en" aria-label="CV in English (PDF)">EN</a> / <a href="https://github.com/Dustman001/Dustman001/blob/main/ES.pdf" target="_blank" rel="noopener" hreflang="es" aria-label="CV in Spanish (PDF)">ES</a></span>
-    <span>English: B2 - Upper Intermediate · Spanish: native</span>
+    <span>English: C2 in reading and listening (EF SET 74/100) · Spanish: native</span>
   </div>
   <div class="facts">
     <div><span class="label">Experience</span><b>17+ years in .NET</b></div>
@@ -187,7 +187,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
   <div class="sec-head">
     <span class="label">Selected work</span>
     <h2>Case studies</h2>
-    <p style="color:var(--muted)">Client work for a nearshore consultancy serving property-management and building-automation companies. Client names and data are left out; architecture and decisions are my own.</p>
+    <p style="color:var(--muted)">Client work at CH2 Solutions, a nearshore consultancy, for FRONTSTEPS, a SaaS ecosystem for managing US communities. Client data is left out; architecture and decisions are my own.</p>
   </div>
 
   <!-- 1 UDM -->
@@ -198,15 +198,15 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
       <p class="scale"><b>30+</b> management companies <span aria-hidden="true">·</span> <b>~500</b> communities across the US</p>
     </div>
     <div class="case-grid">
-      <div><span class="label">Problem</span><p>Property management, a community platform and suite management each kept their own copy of communities, people and units. The same resident could exist three times with different data.</p></div>
+      <div><span class="label">Problem</span><p>FRONTSTEPS Caliber and Manager (for HOA managers) and FRONTSTEPS Community (for homeowners) each kept their own copy of communities, people and units. The same resident could exist three times with different data.</p></div>
       <div><span class="label">What I built</span><p>The central canonical model in SQL Server, fed by change-data-capture events, plus typed Azure Functions endpoints for communities, people, units, work orders, violations and notifications.</p></div>
       <div><span class="label">Key decisions</span><p>Unified people across systems by normalized email scoped to each management company. Put every endpoint behind one shared API-key validation service. Built a React 18 consumer app.</p></div>
     </div>
     <div class="diagram" role="img" aria-label="Three source systems publish change events into the canonical SQL Server model, which typed Azure Functions expose to a React app through API key validation.">
       <svg viewBox="0 0 760 230">
-        <rect class="box" x="10" y="20" width="170" height="50" rx="5"/><text class="t" x="24" y="42">Property management</text><text class="s" x="24" y="59">source system</text>
-        <rect class="box" x="10" y="90" width="170" height="50" rx="5"/><text class="t" x="24" y="112">Community platform</text><text class="s" x="24" y="129">source system</text>
-        <rect class="box" x="10" y="160" width="170" height="50" rx="5"/><text class="t" x="24" y="182">Suite management</text><text class="s" x="24" y="199">source system</text>
+        <rect class="box" x="10" y="20" width="170" height="50" rx="5"/><text class="t" x="24" y="42">Caliber</text><text class="s" x="24" y="59">source system</text>
+        <rect class="box" x="10" y="90" width="170" height="50" rx="5"/><text class="t" x="24" y="112">Community</text><text class="s" x="24" y="129">source system</text>
+        <rect class="box" x="10" y="160" width="170" height="50" rx="5"/><text class="t" x="24" y="182">Manager</text><text class="s" x="24" y="199">source system</text>
         <path class="evt" d="M180 45 C230 45 230 105 280 110" marker-end="url(#e)"/>
         <path class="evt" d="M180 115 L280 115" marker-end="url(#e)"/>
         <path class="evt" d="M180 185 C230 185 230 125 280 120" marker-end="url(#e)"/>
@@ -369,8 +369,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
 <section class="sec" id="platform">
   <div class="sec-head">
     <span class="label">Legacy platform · .NET Framework to Azure</span>
-    <h2>Community platform: how the pieces connect</h2>
-    <p style="color:var(--muted)">From 2022 to 2025 I worked across almost every part of one community-management platform: the web app, its REST API, the gatehouse desktop apps, background services, device sync and integrations. These four views show how they fit together.</p>
+    <h2>FRONTSTEPS platform: how the pieces connect</h2>
+    <p style="color:var(--muted)">From 2022 to 2025 I worked across almost every part of the FRONTSTEPS community-management platform: the web app, its REST API, the gatehouse desktop apps, background services, device sync and integrations. These four views show how they fit together.</p>
   </div>
 
   <!-- A Architecture -->
@@ -534,7 +534,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <h2>Experience</h2>
   </div>
   <ul class="timeline">
-    <li><span class="when">March 2022 – August 2026</span><h3>Senior Software Engineer · CH2 Solutions</h3><p>Nearshore consultancy (contract). Took ownership of a new multi-tenant data platform and led a team of 4 developers through delivery to production; also trained a junior developer to take over my access-control role and stayed on as their lead. Full feature ownership across .NET 8/10, Azure Functions, React and Angular. Azure DevOps pipelines building Docker images and deploying to AKS with Helm; Terraform modules for Function Apps, Key Vault and Application Insights. For one property-technology client: 1,600+ commits across 30+ repositories and about 450 work items, and the top contributor to its main web app.</p></li>
+    <li><span class="when">March 2022 – August 2026</span><h3>Senior Software Engineer · CH2 Solutions</h3><p>Nearshore consultancy (contract). Took ownership of a new multi-tenant data platform and led a team of 4 developers through delivery to production; also trained a junior developer to take over my access-control role and stayed on as their lead. Full feature ownership across .NET 8/10, Azure Functions, React and Angular. Azure DevOps pipelines building Docker images and deploying to AKS with Helm; Terraform modules for Function Apps, Key Vault and Application Insights. For FRONTSTEPS, the only client: 1,600+ commits across 30+ repositories and about 450 work items, and the top contributor to its main web app.</p></li>
     <li><span class="when">October 2021 – March 2022</span><h3>Software Developer III · ERC (Enhanced Resource Centers)</h3><p>Privately owned business process outsourcing (BPO) company. Integrated SMS with the Federal Communications Commission (FCC) Reassigned Numbers Database for Telephone Consumer Protection Act (TCPA) compliance: 20,000 monthly checks covered ~18,000 clients within the 45-day reassignment window. System integration projects with .NET, .NET Core, SQL Server, Python, Kubernetes and Razor.</p></li>
     <li><span class="when">February 2009 – October 2021</span><h3>Data Acquisition System Administrator &amp; .NET Developer · Edenorte Dominicana</h3><p>Electricity distributor. ASP.NET web apps that replaced manual Excel workflows and cut human errors by 80%, plus web and BI solutions for commercial service-quality indicators. Administered and expanded the SCADA system and its database: ~30 substations, ~70 circuits and hundreds of remotely controlled switches.</p></li>
   </ul>
