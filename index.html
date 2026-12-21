@@ -492,7 +492,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <div class="case-grid">
       <div><span class="label">Problem</span><p>Communities managed in an external accounting platform needed their units and residents in the community platform without staff typing them in twice.</p></div>
       <div><span class="label">What I built</span><p>A Service Bus listener that turns move-in, unit and user events into REST API calls, Azure Data Factory pipelines that load staging tables and run user sync and reports, and tools to merge and unmerge synced users with existing accounts.</p></div>
-      <div><span class="label">Key decisions</span><p>Completed each message only after the API accepted it, and treated a 404 on delete as already done. Blocked duplicate users with the same external id, logged every message payload, and recorded each pipeline run to stop overlapping runs.</p></div>
+      <div><span class="label">Key decisions</span><p>Completed each message only after the API accepted it, and treated a 404 on delete as already done. Skipped users that already existed (matched by email and property), logged every message payload, and recorded each pipeline run to stop overlapping runs.</p></div>
     </div>
     <div class="diagram" role="img" aria-label="The accounting platform publishes events to Service Bus, a listener calls the REST API, which writes SQL Server; in parallel, Data Factory pipelines load staging tables and run user sync and reports into SQL Server.">
       <svg viewBox="0 0 760 200">
@@ -523,7 +523,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <article><span class="label">Integration</span><h3>Cross-platform sync</h3><p>Azure Data Factory and Functions pipelines between accounting and property-management systems, including bidirectional sync and per-environment migrations. Added Serilog and Grafana observability to every sync function and built three production reports.</p></article>
     <article><span class="label">Messaging</span><h3>SMS delivery service</h3><p>Service Bus-triggered Azure Function integrated with Twilio, with retries and delivery tracking, plus an in-product usage dashboard with acceptance and rejection rates per provider and per community.</p></article>
     <article><span class="label">Full stack</span><h3>Community web platform</h3><p>Owned the community web app end to end through general availability: ASP.NET MVC and Web API controllers, T-SQL stored procedures, React components and Playwright end-to-end tests.</p></article>
-    <article><span class="label">Devices</span><h3>Access control & plate recognition</h3><p>Gate kiosks, an access API, barcode scanning, license-plate recognition and resident check-in across a desktop app, a Windows service and sync jobs, sharing one NuGet business-logic package. Raised controller card capacity to 100,000, bounded worker threads, and added automatic restarts for unresponsive controllers.</p></article>
+    <article><span class="label">Devices</span><h3>Access control & plate recognition</h3><p>Gate kiosks, an access API, barcode scanning, license-plate recognition and resident check-in across a desktop app, a Windows service and sync jobs, sharing one NuGet business-logic package. Extended the V1000 access-controller software to 100,000 cards, bounded worker threads, and added automatic restarts for unresponsive controllers.</p></article>
     <article><span class="label">BI · Web</span><h3>Utility service-quality KPIs</h3><p>Replaced manual Excel processes at an electricity distributor serving over a million customers with ASP.NET web apps and a BI solution, cutting human errors by 80% and updating the annual operating plan daily.</p></article>
   </div>
 </section>
@@ -535,7 +535,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
   </div>
   <ul class="timeline">
     <li><span class="when">March 2022 – August 2026</span><h3>Senior Software Engineer · CH2 Solutions</h3><p>Nearshore consultancy (contract). Took ownership of a new multi-tenant data platform and led a team of 4 developers through delivery to production; also trained a junior developer to take over my access-control role and stayed on as their lead. Full feature ownership across .NET 8/10, Azure Functions, React and Angular. Azure DevOps pipelines building Docker images and deploying to AKS with Helm; Terraform modules for Function Apps, Key Vault and Application Insights. For FRONTSTEPS, the only client: 1,600+ commits across 30+ repositories and about 450 work items, and the top contributor to its main web app.</p></li>
-    <li><span class="when">October 2021 – March 2022</span><h3>Software Developer III · ERC (Enhanced Resource Centers)</h3><p>Privately owned business process outsourcing (BPO) company. Integrated SMS with the Federal Communications Commission (FCC) Reassigned Numbers Database for Telephone Consumer Protection Act (TCPA) compliance: 20,000 monthly checks covered ~18,000 clients within the 45-day reassignment window. System integration projects with .NET, .NET Core, SQL Server, Python, Kubernetes and Razor.</p></li>
+    <li><span class="when">October 2021 – March 2022</span><h3>Software Developer III · ERC (Enhanced Resource Centers)</h3><p>Privately owned business process outsourcing (BPO) company. Integrated SMS with the Federal Communications Commission (FCC) Reassigned Numbers Database for Telephone Consumer Protection Act (TCPA) compliance: a paid cap of 20,000 lookups a month rechecked ~18,000 clients within the 45-day reassignment window. System integration projects with .NET, .NET Core, SQL Server, Python, Kubernetes and Razor.</p></li>
     <li><span class="when">February 2009 – October 2021</span><h3>Data Acquisition System Administrator &amp; .NET Developer · Edenorte Dominicana</h3><p>Electricity distributor. ASP.NET web apps that replaced manual Excel workflows and cut human errors by 80%, plus web and BI solutions for commercial service-quality indicators. Administered and expanded the SCADA system and its database: ~30 substations, ~70 circuits and hundreds of remotely controlled switches.</p></li>
   </ul>
 </section>
@@ -550,10 +550,10 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direc
     <dt>Azure & DevOps</dt><dd>Functions, Service Bus, Event Hubs, Data Factory, AKS, Key Vault, Application Insights, Azure DevOps, Docker, Kubernetes, Helm, Terraform</dd>
     <dt>Data</dt><dd>SQL Server, T-SQL, Change Data Capture, Cosmos DB, PostgreSQL, Redis</dd>
     <dt>Frontend</dt><dd>React 18/19, TypeScript, Angular, Vite, TailwindCSS</dd>
-    <dt>Architecture</dt><dd>Event-driven, microservices, serverless, CQRS, DDD, TDD, BDD</dd>
-    <dt>Testing & ops</dt><dd>xUnit, NUnit, Playwright, Selenium, Serilog, Grafana</dd>
+    <dt>Architecture</dt><dd>Event-driven, microservices, serverless, CQRS, DDD, TDD</dd>
+    <dt>Testing & ops</dt><dd>xUnit, NUnit, Playwright, Serilog, Grafana</dd>
     <dt>Security</dt><dd>OAuth 2.0, JWT, Microsoft Entra ID, API-key authentication</dd>
-    <dt>AI tooling</dt><dd>Claude Code, RAG, MCP</dd>
+    <dt>AI tooling</dt><dd>Claude Code, MCP</dd>
   </dl>
 </section>
 
